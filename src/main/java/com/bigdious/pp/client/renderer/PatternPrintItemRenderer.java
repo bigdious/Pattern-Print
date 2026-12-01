@@ -4,10 +4,10 @@ import com.bigdious.pp.init.PPDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-public class PatternPrintItemRenderer extends BlockEntityWithoutLevelRenderer {
+public class PatternPrintItemRenderer extends NoDataSpecialModelRenderer {
 	//made based off Swedz's BlockOverlayingItemRenderer class
 	//https://github.com/Swedz/MI-Tweaks/blob/1.21.1/src/main/java/net/swedz/mi_tweaks/item/renderer/BlockOverlayingItemRenderer.java
 	private final int number;

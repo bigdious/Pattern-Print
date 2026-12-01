@@ -3,7 +3,7 @@ plugins {
 	id 'eclipse'
 	id 'idea'
 	id 'maven-publish'
-	id 'net.neoforged.moddev' version '1.0.21'
+	id 'net.neoforged.moddev' version "${mdg_version}"
 }
 
 def secrets = new Properties()
@@ -37,7 +37,7 @@ base {
 	archivesName = 'PatternPrint-' + project.minecraft_version
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 compileJava.options.compilerArgs << "-Xlint:all,-classfile,-processing,-deprecation,-this-escape" << "-Werror"
 
 neoForge {
@@ -64,7 +64,7 @@ neoForge {
 		}
 
 		data {
-			data()
+			clientData()
 			programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
 		}
 	}
