@@ -1,4 +1,4 @@
-package com.bigdious.pp.data.helper;
+package com.bigdious.pp.datagen.data.helper;
 
 import com.bigdious.pp.PP;
 

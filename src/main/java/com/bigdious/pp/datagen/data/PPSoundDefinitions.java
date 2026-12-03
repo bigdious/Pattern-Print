@@ -1,19 +1,18 @@
-package com.bigdious.pp.data;
+package com.bigdious.pp.datagen.data;
 
 import com.bigdious.pp.PP;
 import com.bigdious.pp.init.PPSoundEvents;
 import net.minecraft.data.PackOutput;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 
 public class PPSoundDefinitions extends SoundDefinitionsProvider {
-	public PPSoundDefinitions(PackOutput output, ExistingFileHelper helper) {
-		super(output, PP.MODID, helper);
+	public PPSoundDefinitions(PackOutput output) {
+		super(output, PP.MODID);
 	}
 
 	@Override
@@ -35,7 +34,7 @@ public class PPSoundDefinitions extends SoundDefinitionsProvider {
 			this.createSubtitleAndLangEntry(event, definition, subtitle);
 		}
 		this.add(event, definition
-			.with(SoundDefinition.Sound.sound(referencedSound.getLocation(), SoundDefinition.SoundType.EVENT).volume(volume).pitch(pitch)));
+			.with(SoundDefinition.Sound.sound(referencedSound.location(), SoundDefinition.SoundType.EVENT).volume(volume).pitch(pitch)));
 	}
 	private void createSubtitleAndLangEntry(DeferredHolder<SoundEvent, SoundEvent> event, SoundDefinition definition, String subtitle) {
 		String subtitleKey = "subtitles.pp." + event.getId().getPath();

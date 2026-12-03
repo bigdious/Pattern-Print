@@ -2,26 +2,17 @@ package com.bigdious.pp;
 
 import com.bigdious.pp.client.PPClientEvents;
 import com.bigdious.pp.config.ConfigSetup;
-import com.bigdious.pp.data.PPCraftingGenerator;
-import com.bigdious.pp.data.PPLangGenerator;
-import com.bigdious.pp.data.PPRegistryDataGenerator;
-import com.bigdious.pp.data.PPSoundDefinitions;
 import com.bigdious.pp.init.*;
 import com.bigdious.pp.network.RotatePPPacket;
 import com.bigdious.pp.network.RotatePPPacketClient;
 import com.google.common.reflect.Reflection;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.apache.logging.log4j.LogManager;
@@ -57,24 +48,6 @@ public class PP {
 			PPClientEvents.initEvents(bus);
 		}
 
-		bus.addListener(this::gatherData);
-	}
-
-	private void gatherData(GatherDataEvent event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-		DatapackBuiltinEntriesProvider datapackProvider = new PPRegistryDataGenerator(packOutput, event.getLookupProvider());
-		ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
-
-		boolean isClient = event.includeClient();
-		generator.addProvider(isClient, new PPLangGenerator(packOutput));
-		generator.addProvider(isClient, new PPSoundDefinitions(packOutput, existingFileHelper));
-
-		boolean isServer = event.includeServer();
-
-		PPRegistryDataGenerator registryDataGenerator = new PPRegistryDataGenerator(packOutput, datapackProvider.getRegistryProvider());
-		var lookupProvider = registryDataGenerator.getRegistryProvider();
-		generator.addProvider(isServer, new PPCraftingGenerator(packOutput, lookupProvider));
 	}
 
 	public void registerPackets(RegisterPayloadHandlersEvent event) {
@@ -83,8 +56,8 @@ public class PP {
 		registrar.playToClient(RotatePPPacketClient.TYPE, RotatePPPacketClient.STREAM_CODEC, RotatePPPacketClient::handle);
 	}
 
-	public static ResourceLocation prefix(String name) {
-		return ResourceLocation.fromNamespaceAndPath(MODID, name.toLowerCase(Locale.ROOT));
+	public static Identifier prefix(String name) {
+		return Identifier.fromNamespaceAndPath(MODID, name.toLowerCase(Locale.ROOT));
 	}
 
 }

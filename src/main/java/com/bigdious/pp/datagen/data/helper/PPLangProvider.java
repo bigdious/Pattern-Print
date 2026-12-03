@@ -1,4 +1,4 @@
-package com.bigdious.pp.data.helper;
+package com.bigdious.pp.datagen.data.helper;
 
 import com.bigdious.pp.PP;
 import com.google.common.collect.ImmutableList;
@@ -13,12 +13,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-public abstract class DNLangProvider extends LanguageProvider {
+public abstract class PPLangProvider extends LanguageProvider {
 
 	private final PackOutput output;
 	public final Map<String, String> upsideDownEntries = new HashMap<>();
 
-	public DNLangProvider(PackOutput output) {
+	public PPLangProvider(PackOutput output) {
 		super(output, PP.MODID, "en_us");
 		this.output = output;
 	}

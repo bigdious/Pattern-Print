@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "#": {
-      "item": "minecraft:paper"
-    },
-    "/": {
-      "item": "minecraft:stick"
-    },
-    "B": {
-      "item": "pp:pattern_print_material"
-    }
+    "#": "minecraft:paper",
+    "/": "minecraft:stick",
+    "B": "pp:pattern_print_material"
   },
   "pattern": [
     " /#",
@@ -18,7 +12,6 @@
     " / "
   ],
   "result": {
-    "count": 1,
     "id": "pp:pattern_print_1"
   }
 }

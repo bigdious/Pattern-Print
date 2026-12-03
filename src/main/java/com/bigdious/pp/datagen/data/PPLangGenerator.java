@@ -1,6 +1,6 @@
-package com.bigdious.pp.data;
+package com.bigdious.pp.datagen.data;
 
-import com.bigdious.pp.data.helper.DNLangProvider;
+import com.bigdious.pp.datagen.data.helper.PPLangProvider;
 import com.bigdious.pp.init.PPItems;
 import com.bigdious.pp.init.PPMobEffects;
 import net.minecraft.data.PackOutput;
@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-public class PPLangGenerator extends DNLangProvider {
+public class PPLangGenerator extends PPLangProvider {
 	public static final Map<String, String> SUBTITLE_GENERATOR = new HashMap<>();
 
 	public PPLangGenerator(PackOutput output) {

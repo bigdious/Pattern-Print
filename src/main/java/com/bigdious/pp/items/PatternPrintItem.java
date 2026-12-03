@@ -6,7 +6,6 @@ import com.bigdious.pp.init.PPMobEffects;
 import com.bigdious.pp.init.PPSoundEvents;
 import com.bigdious.pp.init.PPTags;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -15,12 +14,12 @@ import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -29,10 +28,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.fml.ModList;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class PatternPrintItem extends Item {
 	public PatternPrintItem(Properties properties) {
@@ -40,12 +39,12 @@ public class PatternPrintItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		//this is pattern rotation logic
 		ItemStack stack = player.getItemInHand(hand);
 		return rotationLogic(stack, player, level) ?
-			InteractionResultHolder.sidedSuccess(stack, !level.isClientSide()) :
-			InteractionResultHolder.fail(stack);
+			InteractionResult.SUCCESS :
+			InteractionResult.FAIL;
 	}
 
 	public static boolean rotationLogic(ItemStack stack, Player player, Level level) {
@@ -137,7 +136,7 @@ public class PatternPrintItem extends Item {
 					stack.set(PPDataComponents.BLOCK_STATE, level.getBlockState(blockpos));
 				} else {
 					level.playSound(player, player.getOnPos().above(), PPSoundEvents.PP_DENIED.get(), SoundSource.PLAYERS, 1.8F, 1.8F);
-					return InteractionResult.sidedSuccess(level.isClientSide());
+					return InteractionResult.SUCCESS;
 				}
 
 				//here we save pattern
@@ -168,7 +167,7 @@ public class PatternPrintItem extends Item {
 						stack.set(PPDataComponents.PATTERN_PRINT_COMPONENT, ppComponent$mutable.toImmutable());
 					}
 				}
-				return InteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 				//here we place pattern
 			} else if (stack.has(PPDataComponents.BLOCK_STATE) && stack.get(PPDataComponents.PATTERN_PRINT_COMPONENT) != PatternPrintComponent.EMPTY) {
 
@@ -202,7 +201,7 @@ public class PatternPrintItem extends Item {
 					}
 				}
 				player.awardStat(Stats.ITEM_USED.get(this));
-				return InteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return InteractionResult.FAIL;
@@ -230,27 +229,28 @@ public class PatternPrintItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
+	@SuppressWarnings("deprecation")
+	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag isAdvanced) {
 		if (stack.has(PPDataComponents.PATTERN_PRINT_COMPONENT) && stack.get(PPDataComponents.PATTERN_PRINT_COMPONENT) != PatternPrintComponent.EMPTY) {
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print", stack.get(PPDataComponents.PATTERN_PRINT_COMPONENT).count()).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print", stack.get(PPDataComponents.PATTERN_PRINT_COMPONENT).count()).withStyle(ChatFormatting.GRAY));
 		}
-		if (Screen.hasShiftDown()) {
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.start").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.1").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.2").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.3").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.4").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.5").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.6", Component.keybind("keybind.rotate_pattern_print").withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.7", Component.keybind("keybind.rotate_pattern_print").withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.8").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.9").withStyle(ChatFormatting.GRAY));
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.10").withStyle(ChatFormatting.GRAY));
+		if (isAdvanced.hasShiftDown()) {
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.start").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.1").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.2").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.3").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.4").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.5").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.6", Component.keybind("keybind.rotate_pattern_print").withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.7", Component.keybind("keybind.rotate_pattern_print").withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.8").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.9").withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.10").withStyle(ChatFormatting.GRAY));
 		} else {
-			tooltip.add(Component.translatable("tooltip.pp.pattern_print.hidden").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+			tooltip.accept(Component.translatable("tooltip.pp.pattern_print.hidden").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
 		}
 
-		super.appendHoverText(stack, context, tooltip, isAdvanced);
+		super.appendHoverText(stack, context, display, tooltip, isAdvanced);
 	}
 }
 
