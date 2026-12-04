@@ -1,6 +1,5 @@
-package com.bigdious.pp.datagen.data;
+package bigdious.pp.datagen.helpers;
 
-import com.bigdious.pp.datagen.data.helper.PPLangProvider;
 import com.bigdious.pp.init.PPItems;
 import com.bigdious.pp.init.PPMobEffects;
 import net.minecraft.data.PackOutput;

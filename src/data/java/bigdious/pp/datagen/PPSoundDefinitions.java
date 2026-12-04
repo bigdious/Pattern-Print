@@ -1,4 +1,4 @@
-package com.bigdious.pp.datagen.data;
+package bigdious.pp.datagen;
 
 import com.bigdious.pp.PP;
 import com.bigdious.pp.init.PPSoundEvents;
@@ -39,6 +39,5 @@ public class PPSoundDefinitions extends SoundDefinitionsProvider {
 	private void createSubtitleAndLangEntry(DeferredHolder<SoundEvent, SoundEvent> event, SoundDefinition definition, String subtitle) {
 		String subtitleKey = "subtitles.pp." + event.getId().getPath();
 		definition.subtitle(subtitleKey);
-		PPLangGenerator.SUBTITLE_GENERATOR.put(subtitleKey, subtitle);
 	}
 }

@@ -1,4 +1,4 @@
-package com.bigdious.pp.datagen.data;
+package bigdious.pp.datagen.data;
 
 import com.bigdious.pp.PP;
 import net.minecraft.core.HolderLookup;

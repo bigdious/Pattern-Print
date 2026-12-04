@@ -1,4 +1,4 @@
-package com.bigdious.pp.datagen.data.helper;
+package bigdious.pp.datagen.helpers;
 
 import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.Nullable;
