@@ -1,5 +1,7 @@
 package com.bigdious.pp.client;
 
+import com.bigdious.pp.PP;
+import com.bigdious.pp.client.renderer.PatternPrintItemRenderer;
 import com.bigdious.pp.init.PPDataComponents;
 import com.bigdious.pp.items.PatternPrintItem;
 import com.bigdious.pp.network.RotatePPPacket;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -29,16 +32,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 public class PPClientEvents {
-//	public static final ModelResourceLocation PRINT_MODEL_1 =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_1_base"));
-//	public static final ModelResourceLocation PRINT_MODEL_2 =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_2_base"));
-//	public static final ModelResourceLocation PRINT_MODEL_3 =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_3_base"));
-//	public static final ModelResourceLocation PRINT_MODEL_4 =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_4_base"));
-//	public static final ModelResourceLocation PRINT_MODEL_5 =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_5_base"));
-//	public static final ModelResourceLocation PRINT_MODEL_1_EMPTY =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_1_empty"));
-//	public static final ModelResourceLocation PRINT_MODEL_2_EMPTY =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_2_empty"));
-//	public static final ModelResourceLocation PRINT_MODEL_3_EMPTY =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_3_empty"));
-//	public static final ModelResourceLocation PRINT_MODEL_4_EMPTY =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_4_empty"));
-//	public static final ModelResourceLocation PRINT_MODEL_5_EMPTY =  ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(PP.MODID, "item/pattern_print_5_empty"));
 	private static final KeyMapping ROTATE_PP_KEY = new KeyMapping(
 		"keybind.rotate_pattern_print",
 		InputConstants.KEY_R,
@@ -49,28 +42,11 @@ public class PPClientEvents {
 			event.register(ROTATE_PP_KEY);
 		});
 		NeoForge.EVENT_BUS.addListener(PPClientEvents::renderPatternPrintOutlines);
-//		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions() {@Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {return new PatternPrintItemRenderer(1, PRINT_MODEL_1, PRINT_MODEL_1_EMPTY);}}, PPItems.PATTERN_PRINT_1.get()));
-//		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions() {@Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {return new PatternPrintItemRenderer(2, PRINT_MODEL_2, PRINT_MODEL_2_EMPTY);}}, PPItems.PATTERN_PRINT_2.get()));
-//		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions() {@Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {return new PatternPrintItemRenderer(3, PRINT_MODEL_3, PRINT_MODEL_3_EMPTY);}}, PPItems.PATTERN_PRINT_3.get()));
-//		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions() {@Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {return new PatternPrintItemRenderer(4, PRINT_MODEL_4, PRINT_MODEL_4_EMPTY);}}, PPItems.PATTERN_PRINT_4.get()));
-//		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new IClientItemExtensions() {@Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {return new PatternPrintItemRenderer(5, PRINT_MODEL_5, PRINT_MODEL_5_EMPTY);}}, PPItems.PATTERN_PRINT_5.get()));
-//		bus.addListener(PPClientEvents::registerModels);
 		NeoForge.EVENT_BUS.addListener(PPClientEvents::rotatePP);
+
 	}
-//
-//	public static void registerModels(ModelEvent.RegisterAdditional event) {
-//		event.register(PRINT_MODEL_1);
-//		event.register(PRINT_MODEL_2);
-//		event.register(PRINT_MODEL_3);
-//		event.register(PRINT_MODEL_4);
-//		event.register(PRINT_MODEL_5);
-//		event.register(PRINT_MODEL_1_EMPTY);
-//		event.register(PRINT_MODEL_2_EMPTY);
-//		event.register(PRINT_MODEL_3_EMPTY);
-//		event.register(PRINT_MODEL_4_EMPTY);
-//		event.register(PRINT_MODEL_5_EMPTY);
-//	}
-//
+
+
 	private static void rotatePP(InputEvent.Key event) {
 		if (event.getAction() == GLFW.GLFW_PRESS && Minecraft.getInstance().player != null) {
 			if (event.getKey() == ROTATE_PP_KEY.getKey().getValue() && ROTATE_PP_KEY.consumeClick()) {

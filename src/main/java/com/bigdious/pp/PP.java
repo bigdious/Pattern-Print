@@ -1,5 +1,6 @@
 package com.bigdious.pp;
 
+import com.bigdious.pp.client.ClientRegistrationEvents;
 import com.bigdious.pp.client.PPClientEvents;
 import com.bigdious.pp.config.ConfigSetup;
 import com.bigdious.pp.init.*;
@@ -45,7 +46,7 @@ public class PP {
 		PPItems.ITEMS.register(bus);
 
 		if (dist.isClient()) {
-			PPClientEvents.initEvents(bus);
+			ClientRegistrationEvents.init(bus);
 		}
 
 	}
